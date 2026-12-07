@@ -1,0 +1,500 @@
+/* =========================================================
+   MAPL SALES ANALYSIS SYSTEM
+   Professional theme layer
+   ---------------------------------------------------------
+   Loaded after css/style.css (and any page CSS).
+   It only refines and completes what already exists, so
+   every HTML id / class used by the JavaScript is untouched.
+   ========================================================= */
+
+:root {
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.07),
+                 0 1px 2px rgba(16, 24, 40, 0.04);
+    --shadow-md: 0 10px 28px rgba(16, 24, 40, 0.09);
+
+    --ring: 0 0 0 3px rgba(229, 29, 42, 0.16);
+    --surface-soft: #fafafb;
+    --line: #e7e9ee;
+}
+
+/* ---------- Base ---------- */
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+td,
+.kpi-card strong,
+.analysis-card strong {
+    font-variant-numeric: tabular-nums;
+}
+
+::selection {
+    background: rgba(229, 29, 42, 0.16);
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ---------- Page heading ---------- */
+
+.topbar h1 {
+    letter-spacing: -0.02em;
+}
+
+.topbar p {
+    font-size: 13.5px;
+}
+
+.user-info {
+    padding: 6px 14px 6px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: var(--shadow-xs);
+}
+
+/* ---------- Cards ---------- */
+
+.dashboard-card,
+.filter-card {
+    border-color: var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.kpi-card {
+    border-color: var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.kpi-card span {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+}
+
+.dashboard-card h2 {
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Buttons ---------- */
+
+.primary-button,
+.btn-primary,
+.secondary-button,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    height: 42px;
+    padding: 0 20px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.12s ease;
+}
+
+.primary-button,
+.btn-primary {
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(229, 29, 42, 0.22);
+}
+
+.primary-button:hover,
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.primary-button:active,
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.secondary-button,
+.btn-secondary {
+    border: 1px solid #d5d9e0;
+    background: #ffffff;
+    color: #2b2f36;
+    box-shadow: var(--shadow-xs);
+}
+
+.secondary-button:hover,
+.btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.primary-button:disabled,
+.btn-primary:disabled,
+.secondary-button:disabled,
+.btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+/* ---------- Form controls ---------- */
+
+.form-group select,
+.form-group textarea,
+.filter-group select {
+    width: 100%;
+
+    border: 1px solid #d9dce1;
+    border-radius: 9px;
+
+    background-color: #ffffff;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-group select,
+.filter-group select {
+    height: 47px;
+    padding: 0 40px 0 14px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.filter-group input,
+.filter-group select {
+    height: 42px;
+}
+
+.filter-card .primary-button {
+    height: 42px;
+}
+
+.filter-group select {
+    padding: 0 36px 0 12px;
+    font-size: 13px;
+    background-position: right 12px center;
+}
+
+.form-group textarea {
+    min-height: 96px;
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+.form-group select:focus,
+.form-group textarea:focus,
+.filter-group select:focus,
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: var(--ring);
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+    background: #f3f4f6;
+    color: #8b909a;
+    cursor: not-allowed;
+}
+
+.sales-entry-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 18px;
+    margin-top: 6px;
+}
+
+.sales-entry-form .form-actions {
+    grid-column: 1 / -1;
+}
+
+/* ---------- Tables ---------- */
+
+.table-container {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+
+thead th {
+    background: var(--surface-soft);
+    color: #4b5160;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 13px 14px;
+}
+
+tbody tr {
+    transition: background 0.15s ease;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ---------- Dashboard: working-day analysis ---------- */
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.analysis-card {
+    padding: 16px 18px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+
+    background: var(--surface-soft);
+}
+
+.analysis-card span {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.analysis-card strong {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Dashboard: management insights ---------- */
+
+.insights-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.insight-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+
+    padding: 13px 16px;
+
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+
+    background: var(--surface-soft);
+
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.insight-item strong {
+    min-width: 150px;
+    color: #111111;
+}
+
+/* ---------- Row action buttons (sales records) ---------- */
+
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+    height: 32px;
+    padding: 0 12px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+
+    transition: 0.18s ease;
+}
+
+.btn-edit {
+    border-color: #d5d9e0;
+    background: #ffffff;
+    color: #2b2f36;
+}
+
+.btn-edit:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-delete {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.btn-delete:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+/* ---------- Scrollbars ---------- */
+
+::-webkit-scrollbar-thumb {
+    background: #c9ced6;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #aab0ba;
+}
+
+/* ---------- Login page ---------- */
+
+.login-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), #ff5a64);
+}
+
+.login-logo img {
+    display: inline-block;
+    max-width: 190px;
+    max-height: 64px;
+    width: auto;
+    height: auto;
+}
+
+.login-card h1 {
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Mobile refinements ---------- */
+
+@media (max-width: 900px) {
+
+    .sales-entry-form {
+        grid-template-columns: 1fr;
+    }
+
+    .user-info {
+        padding: 4px 10px 4px 4px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .insight-item strong {
+        min-width: 100%;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+}
+
+/* ---------- Respect reduced-motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Print (reports) ---------- */
+
+@media print {
+
+    body {
+        background: #ffffff;
+    }
+
+    .dashboard-card,
+    .kpi-card,
+    .filter-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .btn-primary,
+    .btn-secondary,
+    .logout-button {
+        display: none !important;
+    }
+}

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>MAPL Sales Analysis | Dashboard</title>
+
+<!-- Google Font -->
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+>
+
+<!-- Main CSS -->
+<link
+    rel="stylesheet"
+    href="css/style.css"
+>
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e51d2a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#e51d2a">
+    <link rel="stylesheet" href="css/shell.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<div class="app">
+<!-- =====================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="logo-box">
+            <img src="https://modinaautopartsltd.com/_next/static/media/logo.40df2f61.svg" alt="MAPL" onerror="this.parentNode.textContent='MAPL'">
+        </div>
+        <div>
+            <strong>Sales Analysis</strong>
+            <small>Management System</small>
+        </div>
+    </div>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-label">Overview</div>
+        <a href="admin.html" class="nav-item active" title="Dashboard" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a>
+        <a href="admin.html#salesRecords" class="nav-item" title="Sales Records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Sales Records</span></a>
+        <div class="nav-label">Sales & Reports</div>
+        <a href="reports.html" class="nav-item" title="Division Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg><span>Division Reports</span></a>
+        <a href="division-brand-sales.html" class="nav-item" title="Division Brand Sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span>Division Brand Sales</span></a>
+        <div class="nav-label">Targets</div>
+        <a href="targets.html" class="nav-item" title="Division Targets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Division Targets</span></a>
+        <a href="brand-targets.html" class="nav-item" title="Brand Targets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>Brand Targets</span></a>
+        <a href="brand-only-management.html" class="nav-item" title="Brand-only Target &amp; Sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><span>Brand-only Target &amp; Sales</span></a>
+        <div class="nav-label">Master Data</div>
+        <a href="brands.html" class="nav-item" title="Brand Management"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg><span>Brand Management</span></a>
+        <a href="divisions.html" class="nav-item" title="Divisions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Divisions</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+        <button type="button" id="logoutBtn" class="logout-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span>Sign Out</span></button>
+    </div>
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+====================================================== -->
+
+<main class="main-content">
+
+
+    <!-- =================================================
+         TOPBAR
+    ================================================== -->
+
+    <header class="topbar">
+
+        <div>
+
+            <h1>
+                Sales Dashboard
+            </h1>
+
+            <p>
+                Executive sales performance overview
+            </p>
+
+        </div>
+
+
+        <!-- USER INFORMATION -->
+
+        <div class="user-info">
+
+            <div class="user-avatar">
+                A
+            </div>
+
+
+            <div>
+
+                <strong id="userName">
+                    Administrator
+                </strong>
+
+                <small id="userRole">
+                    ADMIN
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         FILTERS
+    ================================================== -->
+
+    <section class="filter-card">
+
+
+        <!-- FROM DATE -->
+
+        <div class="filter-group">
+
+            <label for="fromDate">
+                From Date
+            </label>
+
+            <input
+                type="date"
+                id="fromDate"
+            >
+
+        </div>
+
+
+
+        <!-- TO DATE -->
+
+        <div class="filter-group">
+
+            <label for="toDate">
+                To Date
+            </label>
+
+            <input
+                type="date"
+                id="toDate"
+            >
+
+        </div>
+
+
+
+        <!-- DIVISION -->
+
+        <div class="filter-group">
+
+            <label for="divisionFilter">
+                Division
+            </label>
+
+            <select id="divisionFilter">
+
+                <option value="">
+                    All Divisions
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- APPLY -->
+
+        <button
+            type="button"
+            id="applyFilter"
+            class="primary-button"
+        >
+            Apply Filter
+        </button>
+
+    </section>
+
+
+
+    <!-- =================================================
+         KPI CARDS
+    ================================================== -->
+
+    <section class="kpi-grid">
+
+
+        <!-- TOTAL SALES -->
+
+        <div class="kpi-card">
+
+            <span>
+                Total Sales
+            </span>
+
+            <strong id="totalSales">
+                ৳0
+            </strong>
+
+        </div>
+
+
+
+        <!-- TOTAL TARGET -->
+
+        <div class="kpi-card">
+
+            <span>
+                Total Target
+            </span>
+
+            <strong id="totalTarget">
+                ৳0
+            </strong>
+
+        </div>
+
+
+
+        <!-- ACHIEVEMENT -->
+
+        <div class="kpi-card">
+
+            <span>
+                Achievement
+            </span>
+
+            <strong id="achievement">
+                0%
+            </strong>
+
+        </div>
+
+
+
+        <!-- REMAINING -->
+
+        <div class="kpi-card">
+
+            <span>
+                Remaining
+            </span>
+
+            <strong id="remaining">
+                ৳0
+            </strong>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         TARGET PROGRESS
+    ================================================== -->
+
+    <section class="dashboard-card">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Target Progress
+                </h2>
+
+                <p>
+                    Overall achievement against target
+                </p>
+
+            </div>
+
+
+            <strong id="progressPercent">
+                0%
+            </strong>
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <div
+                id="targetProgress"
+                class="progress-bar"
+                style="width: 0%;"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         CHARTS
+    ================================================== -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- SALES TREND -->
+
+        <div class="dashboard-card">
+
+            <h2>
+                Sales Trend
+            </h2>
+
+            <canvas id="salesTrendChart"></canvas>
+
+        </div>
+
+
+
+        <!-- TARGET VS ACTUAL -->
+
+        <div class="dashboard-card">
+
+            <h2>
+                Target vs Actual
+            </h2>
+
+            <canvas id="targetActualChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         MONTHLY COMPARISON
+    ================================================== -->
+
+    <section class="dashboard-card">
+
+        <h2>
+            Monthly Comparison
+        </h2>
+
+        <canvas id="monthlyChart"></canvas>
+
+    </section>
+
+
+
+    <!-- =================================================
+         DIVISION PERFORMANCE
+    ================================================== -->
+
+    <section class="dashboard-card">
+
+        <h2>
+            Division Target vs Achievement
+        </h2>
+
+        <div id="divisionPerformance">
+            Loading...
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         DATE-WISE DIVISION SALES
+    ================================================== -->
+
+    <section class="dashboard-card">
+
+        <h2>
+            Date-wise Division Sales Comparison
+        </h2>
+
+        <div id="dateDivisionTable">
+            Loading...
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         WORKING DAY ANALYSIS
+    ================================================== -->
+
+    <section class="dashboard-card">
+
+        <h2>
+            Working Day Analysis
+        </h2>
+
+        <div id="workingDayAnalysis">
+            Loading...
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         MANAGEMENT INSIGHTS
+    ================================================== -->
+
+    <section class="dashboard-card">
+
+        <h2>
+            Management Insights
+        </h2>
+
+        <div id="managementInsights">
+            Loading...
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SALES ENTRY
+    ================================================== -->
+
+    <section
+        class="dashboard-card"
+        id="salesEntrySection"
+    >
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Sales Entry
+                </h2>
+
+                <p>
+                    Add daily division-wise sales
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <form
+            id="salesForm"
+            class="sales-entry-form"
+        >
+
+
+            <!-- HIDDEN SALE ID -->
+
+            <input
+                type="hidden"
+                id="saleId"
+            >
+
+
+
+            <!-- SALE DATE -->
+
+            <div class="form-group">
+
+                <label for="saleDate">
+                    Sale Date
+                </label>
+
+                <input
+                    type="date"
+                    id="saleDate"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- DIVISION -->
+
+            <div class="form-group">
+
+                <label for="saleDivision">
+                    Division
+                </label>
+
+                <select
+                    id="saleDivision"
+                    required
+                >
+
+                    <option value="">
+                        Select Division
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- SALES AMOUNT -->
+
+            <div class="form-group">
+
+                <label for="salesAmount">
+                    Sales Amount
+                </label>
+
+                <input
+                    type="number"
+                    id="salesAmount"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter sales amount"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- REMARKS -->
+
+            <div class="form-group">
+
+                <label for="salesRemarks">
+                    Remarks
+                </label>
+
+                <input
+                    type="text"
+                    id="salesRemarks"
+                    placeholder="Optional remarks"
+                >
+
+            </div>
+
+
+
+            <!-- FORM ACTIONS -->
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    id="saveSaleBtn"
+                >
+                    Save Sales
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancelEditBtn"
+                    style="display:none;"
+                >
+                    Cancel Edit
+                </button>
+
+            </div>
+
+        </form>
+
+
+
+        <!-- FORM MESSAGE -->
+
+        <div id="salesFormMessage"></div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SALES RECORDS
+    ================================================== -->
+
+    <section
+        class="dashboard-card"
+        id="salesRecords"
+    >
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Detailed Sales Records
+                </h2>
+
+                <p>
+                    Filtered sales transaction records
+                </p>
+
+            </div>
+
+
+            <!-- EXPORT -->
+
+            <button
+                type="button"
+                id="exportCSV"
+                class="secondary-button"
+            >
+                Export CSV
+            </button>
+
+        </div>
+
+
+
+        <!-- TABLE -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Sales Amount
+                        </th>
+
+                        <th>
+                            Division
+                        </th>
+
+                        <th>
+                            Remarks
+                        </th>
+
+                        <th>
+                            Entry Time
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="salesTableBody">
+
+                    <tr>
+
+                        <td colspan="6">
+                            Loading...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+</div>
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<!-- Supabase configuration -->
+
+<script src="js/config.js"></script>
+
+<!-- Dashboard JavaScript -->
+
+<script src="js/admin.js"></script>
+
+<!-- =====================================================
+     SIDEBAR ACTIVE MENU
+====================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const currentPage =
+            window.location.pathname
+                .split("/")
+                .pop()
+                .toLowerCase() || "admin.html";
+
+
+        const navItems =
+            document.querySelectorAll(
+                ".sidebar-nav .nav-item"
+            );
+
+
+        navItems.forEach(function (link) {
+
+            const href =
+                link.getAttribute("href");
+
+
+            if (!href) {
+                return;
+            }
+
+
+            const linkPage =
+                href
+                    .split("#")[0]
+                    .split("/")
+                    .pop()
+                    .toLowerCase();
+
+
+            link.classList.remove("active");
+
+
+            /*
+             * Dashboard
+             */
+
+            if (
+                linkPage === currentPage &&
+                currentPage === "admin.html" &&
+                !href.includes("#salesRecords")
+            ) {
+
+                link.classList.add("active");
+
+            }
+
+
+            /*
+             * Other pages
+             */
+
+            else if (
+                linkPage === currentPage &&
+                currentPage !== "admin.html"
+            ) {
+
+                link.classList.add("active");
+
+            }
+
+        });
+
+
+        /*
+         * Sales Records hash
+         */
+
+        if (
+            window.location.hash === "#salesRecords"
+        ) {
+
+            navItems.forEach(function (link) {
+
+                link.classList.remove("active");
+
+            });
+
+
+            const salesRecordsLink =
+                document.querySelector(
+                    'a[href="admin.html#salesRecords"]'
+                );
+
+
+            if (salesRecordsLink) {
+
+                salesRecordsLink.classList.add("active");
+
+            }
+
+        }
+
+    }
+
+);
+
+</script>
+
+</body>
+
+</html>

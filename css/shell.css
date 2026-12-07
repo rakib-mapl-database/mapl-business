@@ -1,0 +1,318 @@
+/* =========================================================
+   MAPL SALES ANALYSIS SYSTEM
+   Shared application shell (sidebar + page offset)
+   Loaded LAST on every authenticated page so the sidebar
+   looks and behaves identically everywhere.
+   ========================================================= */
+
+:root {
+    --shell-w: 264px;
+    --shell-w-compact: 72px;
+    --shell-bg: #0f1013;
+    --shell-bg-hover: rgba(255, 255, 255, 0.06);
+    --shell-line: rgba(255, 255, 255, 0.08);
+    --shell-text: #a9adb5;
+    --shell-text-strong: #ffffff;
+    --shell-accent: #e51d2a;
+}
+
+/* ---------- Sidebar container ---------- */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--shell-w);
+    z-index: 200;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 22px 16px 18px;
+
+    background:
+        linear-gradient(180deg, #14151a 0%, var(--shell-bg) 60%);
+    color: var(--shell-text-strong);
+
+    border-right: 1px solid var(--shell-line);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #2a2c33 transparent;
+}
+
+/* ---------- Brand block ---------- */
+
+.sidebar .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 2px 6px 22px;
+    margin: 0 0 6px;
+
+    border-bottom: 1px solid var(--shell-line);
+}
+
+.sidebar .brand .logo-box {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #111111;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.sidebar .brand .logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.sidebar .brand strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--shell-text-strong);
+}
+
+.sidebar .brand small {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: #7c808a;
+}
+
+/* ---------- Navigation ---------- */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 10px;
+}
+
+.nav-label {
+    padding: 16px 12px 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5f636d;
+}
+
+.sidebar-nav .nav-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 41px;
+    padding: 0 12px;
+
+    border-radius: 10px;
+
+    color: var(--shell-text);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease;
+}
+
+.sidebar-nav .nav-item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    opacity: 0.85;
+}
+
+.sidebar-nav .nav-item:hover {
+    background: var(--shell-bg-hover);
+    color: var(--shell-text-strong);
+}
+
+.sidebar-nav .nav-item:focus-visible,
+.sidebar .logout-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.sidebar-nav .nav-item.active {
+    background: linear-gradient(
+        90deg,
+        rgba(229, 29, 42, 0.95),
+        rgba(201, 21, 33, 0.95)
+    );
+    color: #ffffff;
+    font-weight: 600;
+
+    box-shadow: 0 8px 20px rgba(229, 29, 42, 0.28);
+}
+
+.sidebar-nav .nav-item.active svg {
+    opacity: 1;
+}
+
+/* ---------- Bottom / sign out ---------- */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.sidebar .logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    height: 42px;
+
+    border: 1px solid #2c2f37;
+    border-radius: 10px;
+
+    background: transparent;
+    color: #c7cad1;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.sidebar .logout-button svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sidebar .logout-button:hover {
+    background: rgba(229, 29, 42, 0.14);
+    border-color: rgba(229, 29, 42, 0.55);
+    color: #ffffff;
+}
+
+.sidebar .logout-button::after {
+    content: none !important;
+}
+
+/* ---------- Page offset ---------- */
+
+.main-content {
+    margin-left: var(--shell-w);
+    width: calc(100% - var(--shell-w));
+}
+
+/* Standalone pages (brands, brand-only) that adopt the shell */
+body.has-shell {
+    padding-left: var(--shell-w);
+}
+
+body.has-shell .top-header .logo-box {
+    display: none;
+}
+
+/* ---------- Compact (tablet / mobile) ---------- */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: var(--shell-w-compact);
+        padding: 16px 10px;
+    }
+
+    .sidebar .brand {
+        justify-content: center;
+        padding: 0 0 16px;
+    }
+
+    .sidebar .brand > div:last-child,
+    .nav-label,
+    .sidebar-nav .nav-item span,
+    .sidebar .logout-button span {
+        display: none;
+    }
+
+    .sidebar-nav .nav-item {
+        justify-content: center;
+        padding: 0;
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    .sidebar .logout-button {
+        font-size: 13px;
+    }
+
+    .main-content {
+        margin-left: var(--shell-w-compact);
+        width: calc(100% - var(--shell-w-compact));
+    }
+
+    body.has-shell {
+        padding-left: var(--shell-w-compact);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 16px;
+    }
+}
+
+/* ---------- Print: hide chrome so reports print cleanly ---------- */
+
+@media print {
+
+    .sidebar {
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    body.has-shell {
+        padding-left: 0 !important;
+    }
+}
