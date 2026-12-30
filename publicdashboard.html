@@ -79,7 +79,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   <section class="card filters" aria-label="Filters">
     <button class="btn" type="button" data-preset="month">This month</button>
     <button class="btn" type="button" data-preset="last">Last month</button>
-    <button class="btn" type="button" data-preset="year">This fiscal year</button>
+    <button class="btn" type="button" data-preset="year">Full Fiscal Year</button>
     <button class="btn" type="button" data-preset="q1">1st Quarter</button>
     <button class="btn" type="button" data-preset="q2">2nd Quarter</button>
     <button class="btn" type="button" data-preset="q3">3rd Quarter</button>
@@ -477,7 +477,7 @@ const supabaseClient = window.supabase.createClient(
       if (start > now) start = new Date(start.getFullYear() - 1, start.getMonth(), 1);
       range = [start, new Date(start.getFullYear(), start.getMonth() + 3, 0)];
     } else if (name === "last") range = [new Date(y, m - 1, 1), new Date(y, m, 0)];
-    else if (name === "year") range = [fyStart, now];
+    else if (name === "year") range = [fyStart, new Date(fyStart.getFullYear() + 1, FY_FIRST_MONTH, 0)];
     else range = [new Date(y, m, 1), now];
     $("fromDate").value = iso(range[0]);
     $("toDate").value = iso(range[1]);
